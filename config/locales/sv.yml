@@ -99,6 +99,9 @@ sv:
       day_whats_up: "Läget, %{name}"
       day_hey_there: "Hej där, %{name}"
     happy_streak: "Nuvarande lyckostrejk"
+    rough_day_title: "Tuff dag?"
+    rough_day_text: "Läs något som har gjort dig glad förut."
+    rough_day_button: "Visa mig en"
     quote_of_day: "Dagens citat"
     no_quote: "Tyvärr, inget citat tillgängligt idag."
     what_made_you_happy: "Vad gjorde dig glad"
@@ -130,6 +133,8 @@ sv:
     only_me: "🔒 Bara jag"
     everyone_prompt: "Alla"
     select_category: "Välj en kategori"
+    rough_day_another: "Visa en till"
+    rough_day_none: "Inget från tidigare dagar än. Det finns här när du behöver det."
 
   through_the_years:
     title: "Genom åren..."

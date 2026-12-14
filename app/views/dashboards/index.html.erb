@@ -12,6 +12,12 @@
   </div>
 
   <div class="dash-box mx-2 my-3">
+    <h3><%= t('dashboard.rough_day_title') %></h3>
+    <p><%= t('dashboard.rough_day_text') %></p>
+    <%= link_to t('dashboard.rough_day_button'), rough_day_path, class: "btn button--primary" %>
+  </div>
+
+  <div class="dash-box mx-2 my-3">
       <h3><%= t('dashboard.quote_of_day') %></h3> 
         <% if @random_quote %>
           <p><%= @random_quote %></p>
