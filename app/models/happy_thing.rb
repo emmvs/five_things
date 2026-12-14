@@ -58,6 +58,11 @@ class HappyThing < ApplicationRecord
 
   scope :in_year, ->(year) { where("#{YEAR_SQL} = ?", year) }
 
+  # A HappyThing that is only "Nein" is how some people say they are having a rough time,
+  # so it is left out when we look for something nice to read again on a rough day
+  ROUGH_DAY_ONLY_PATTERN = '^\\s*nein[[:punct:][:space:]]*$'
+  scope :comforting, -> { where.not('happy_things.title ~* ?', ROUGH_DAY_ONLY_PATTERN) }
+
   # The years that have HappyThings in this list, newest first, for example [2025, 2023]
   def self.years
     distinct.pluck(Arel.sql(YEAR_SQL)).map(&:to_i).sort.reverse
