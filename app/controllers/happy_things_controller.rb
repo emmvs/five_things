@@ -82,7 +82,7 @@ class HappyThingsController < ApplicationController # rubocop:disable Metrics/Cl
   # Rough day: shows one random HappyThing of your own from an earlier day.
   # The one you just saw (params[:last]) is skipped, so "Show me another" gives a new one.
   def rough_day
-    happy_thing = current_user.happy_things
+    happy_thing = current_user.happy_things.comforting
                               .where(start_time: ...Time.zone.today.beginning_of_day)
                               .where.not(id: params[:last])
                               .order(Arel.sql('RANDOM()')).first

@@ -16,6 +16,17 @@ RSpec.describe 'Rough day', type: :request do
     expect(response).to redirect_to(happy_thing_path(old_one, rough_day: true))
   end
 
+  it 'never picks a HappyThing that is only "Nein"' do
+    create(:happy_thing, user:, title: 'Nein', start_time: 2.days.ago)
+    create(:happy_thing, user:, title: ' nein! ', start_time: 2.days.ago)
+    nice_one = create(:happy_thing, user:, title: 'Nein, I did not expect that cake', start_time: 2.days.ago)
+
+    5.times do
+      get rough_day_path
+      expect(response).to redirect_to(happy_thing_path(nice_one, rough_day: true))
+    end
+  end
+
   it 'does not show the one you just saw again' do
     first = create(:happy_thing, user:, title: 'First', start_time: 2.days.ago)
     second = create(:happy_thing, user:, title: 'Second', start_time: 2.days.ago)
