@@ -79,6 +79,18 @@ class HappyThingsController < ApplicationController # rubocop:disable Metrics/Cl
                                 .page(params[:page]).per(YEARS_PER_PAGE)
   end
 
+  # Rough day: shows one random HappyThing of your own from an earlier day.
+  # The one you just saw (params[:last]) is skipped, so "Show me another" gives a new one.
+  def rough_day
+    happy_thing = current_user.happy_things
+                              .where(start_time: ...Time.zone.today.beginning_of_day)
+                              .where.not(id: params[:last])
+                              .order(Arel.sql('RANDOM()')).first
+    return redirect_to root_path, notice: t('happy_things.rough_day_none') unless happy_thing
+
+    redirect_to happy_thing_path(happy_thing, rough_day: true)
+  end
+
   def calendar
     @user_ids = user_ids
 

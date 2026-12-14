@@ -105,6 +105,9 @@ en:
       day_whats_up: "What's Up, %{name}"
       day_hey_there: "Hey There, %{name}"
     happy_streak: "Current Happy Streak"
+    rough_day_title: "Rough day?"
+    rough_day_text: "Read something that made you happy before."
+    rough_day_button: "Show me one"
     quote_of_day: "Quote of the day"
     no_quote: "Sorry, no quote available today."
     what_made_you_happy: "What made you happy"
@@ -138,6 +141,8 @@ en:
     badge_shared_with: "👁️ %{names}"
     everyone_prompt: "Everyone"
     select_category: "Select a category"
+    rough_day_another: "Show me another"
+    rough_day_none: "Nothing from earlier days yet. It will be here when you need it."
 
   through_the_years:
     title: "Through the years..."

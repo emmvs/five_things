@@ -19,6 +19,12 @@
       <% end %>
     </div>
 
+    <% if params[:rough_day].present? && @happy_thing.user == current_user %>
+      <div class="mt-3">
+        <%= link_to t('happy_things.rough_day_another'), rough_day_path(last: @happy_thing.id), class: "btn button--primary" %>
+      </div>
+    <% end %>
+
     <% if @happy_thing.photo.attached? %>
       <%= cl_image_tag @happy_thing.photo.key, class: "rounded mt-3", height: 300, width: 400, crop: :fill %>
     <% end %>

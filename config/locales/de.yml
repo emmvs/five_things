@@ -99,6 +99,9 @@ de:
       day_whats_up: "Was geht aaaaab, %{name}"
       day_hey_there: "Hey, %{name}"
     happy_streak: "Aktuelle Glückssträhne"
+    rough_day_title: "Harter Tag?"
+    rough_day_text: "Lies etwas, das dich schon mal glücklich gemacht hat."
+    rough_day_button: "Zeig mir eins"
     quote_of_day: "Zitat des Tages"
     no_quote: "Leider kein Zitat verfügbar heute."
     what_made_you_happy: "Was hat dich glücklich gemacht"
@@ -132,6 +135,8 @@ de:
     badge_shared_with: "👁️ %{names}"
     everyone_prompt: "Alle"
     select_category: "Kategorie auswählen"
+    rough_day_another: "Zeig mir noch eins"
+    rough_day_none: "Noch nichts von früheren Tagen. Es ist da, wenn du es brauchst."
 
   through_the_years:
     title: "Durch die Jahre..."

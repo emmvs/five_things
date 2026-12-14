@@ -46,6 +46,7 @@ Rails.application.routes.draw do
   get 'calendar', to: 'happy_things#calendar'
   get 'friends/happy_things', to: 'happy_things#recent_happy_things'
   get 'through_the_years', to: 'happy_things#through_the_years'
+  get 'rough_day', to: 'happy_things#rough_day'
 
   resources :happy_things, except: %i[index] do
     resources :comments, only: %i[create]
